@@ -1,6 +1,23 @@
 {% extends 'menu/base.html' %}
 
 {% block content %}
+    <!-- Add Product Form Card -->
+    <div class="add-product-card">
+        <div class="add-form-title">+ Add New Menu Item</div>
+        <form method="POST" class="add-form-grid">
+            {% csrf_token %}
+            <input type="text" name="name" class="cafe-input" placeholder="Product Name (e.g., Iced Latte)" required>
+            <input type="number" step="0.01" min="0" name="price" class="cafe-input" placeholder="Price (₹)" required>
+            <select name="category" class="cafe-select" required>
+                <option value="Veg">🟢 Veg</option>
+                <option value="Non-Veg">🔴 Non-Veg</option>
+            </select>
+            <input type="text" name="description" class="cafe-input" placeholder="Short description (optional)">
+            <button type="submit" class="btn-add-cafe">+ Add Product</button>
+        </form>
+    </div>
+
+    <!-- Veg / Non-Veg Filter Bar -->
     <div class="filter-bar">
         <div class="filter-group">
             <a href="?category=All" class="filter-pill {% if selected == 'All' %}active-all{% endif %}">
@@ -18,6 +35,7 @@
         </span>
     </div>
 
+    <!-- Menu Cards Grid -->
     <div class="menu-grid">
         {% for item in items %}
         <div class="menu-card {% if item.category == 'Veg' %}veg-card{% else %}nonveg-card{% endif %}">
@@ -33,6 +51,11 @@
                 <span class="price-badge">₹{{ item.price }}</span>
                 <span class="status-text">&#9679; Available</span>
             </div>
+        </div>
+        {% empty %}
+        <div style="grid-column: 1 / -1; text-align: center; padding: 3rem 1rem; background: #FFFFFF; border: 1px dashed #DFD3C3; border-radius: 18px; color: #7C6354;">
+            <p style="font-weight: 700; font-size: 1.05rem; margin-bottom: 0.3rem;">No products on the menu yet</p>
+            <p style="font-size: 0.9rem;">Use the form above to add your first Veg or Non-Veg item.</p>
         </div>
         {% endfor %}
     </div>

@@ -12,7 +12,6 @@ https://docs.djangoproject.com/en/6.1/ref/settings/
 
 from pathlib import Path
 import os
-import shutil
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -22,7 +21,7 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # See https://docs.djangoproject.com/en/6.1/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 'django-insecure-n75qad7b89nd_a-#s@ba$ojl&bd@$(o8tx-7%((0f=ris=y8%l'
+SECRET_KEY = os.environ["DJANGO_SECRET_KEY"]
 
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
@@ -78,10 +77,7 @@ WSGI_APPLICATION = 'cafe_project.wsgi.application'
 # https://docs.djangoproject.com/en/6.1/ref/settings/#databases
 
 if os.environ.get('VERCEL'):
-    tmp_db = '/tmp/db.sqlite3'
-    if not os.path.exists(tmp_db):
-        shutil.copy2(BASE_DIR / 'db.sqlite3', tmp_db)
-    DB_PATH = tmp_db
+    DB_PATH = '/tmp/db.sqlite3'
 else:
     DB_PATH = BASE_DIR / 'db.sqlite3'
 
